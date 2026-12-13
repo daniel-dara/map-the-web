@@ -722,22 +722,25 @@
         },
         {
           "category": "account-login",
-          // Rendered by Flutter Web. Notes:
+          // Rendered by Flutter Web with its accessibility tree enabled. Notes:
           // - The submit action is a `<flt-semantics role="button">`, not a native button.
           // - The numeric `flt-semantic-node-N` ids are render-order-based and unstable.
-          // - The password input's `id` is only `current-password` after the field has focus;
-          //   before focus, there's a decoy input with `autocomplete="off"`. The
-          //   form anchor uses only the persistent email input for that reason.
-          "container": ["form[id^='flt-semantic-node-']:has(input#email)"],
+          // - The inputs have no `id` until Flutter activates the field. The password
+          //   input also has `autocomplete="off"` until then, so it is matched by type.
+          "container": [
+            "form[id^='flt-semantic-node-']:has(input[autocomplete='email'])"
+          ],
           "fields": {
-            "username": ["form[id^='flt-semantic-node-'] input#email"],
+            "username": [
+              "form[id^='flt-semantic-node-'] input[type='text'][autocomplete='email']"
+            ],
             "password": [
-              "form[id^='flt-semantic-node-'] input#current-password"
+              "form[id^='flt-semantic-node-'] input[type='password']"
             ]
           },
           "actions": {
             "submit": [
-              "form[id^='flt-semantic-node-']:has(input#email) flt-semantics[role='button'][flt-semantics-identifier='null_Button_Default_Title']"
+              "form[id^='flt-semantic-node-']:has(input[autocomplete='email']) flt-semantics[role='button'][flt-semantics-identifier='loginContinue_Button_Default_Title']"
             ]
           }
         }
