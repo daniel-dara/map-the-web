@@ -710,8 +710,9 @@
         {
           "category": "account-login",
           // Rendered by Flutter Web without its accessibility tree. Notes:
-          // - Flutter draws the fields on a canvas. Its text editing inputs only exist
-          //   while a field has focus, inside `flt-text-editing-host`.
+          // - Flutter draws the fields on a canvas. Its text editing inputs are created
+          //   inside `flt-text-editing-host` when a field first gets focus; after blur
+          //   they stay in the document, off-screen with zero size.
           // - While either field has focus, Flutter renders both inputs of its autofill
           //   group; the input of the field without focus has zero size.
           "container": ["flt-text-editing-host form:has(input#username)"],
