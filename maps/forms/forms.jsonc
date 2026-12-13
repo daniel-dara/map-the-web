@@ -725,15 +725,18 @@
           "category": "account-login",
           // Rendered by Flutter Web with its accessibility tree enabled. Notes:
           // - The submit action is a `<flt-semantics role="button">`, not a native button.
-          // - The numeric `flt-semantic-node-N` ids are render-order-based and unstable.
+          // - The numeric `flt-semantic-node-N` ids are assigned in creation order and
+          //   change, e.g. after visiting another screen of the app and returning.
+          // - The account recovery form (/recovery) also has an `autocomplete="email"`
+          //   input, so the login form is identified by its password input.
           // - The inputs have no `id` until Flutter activates the field. The password
           //   input also has `autocomplete="off"` until then, so it is matched by type.
           "container": [
-            "form[id^='flt-semantic-node-']:has(input[autocomplete='email'])"
+            "form[id^='flt-semantic-node-']:has(input[type='password'])"
           ],
           "fields": {
             "username": [
-              "form[id^='flt-semantic-node-'] input[type='text'][autocomplete='email']"
+              "form[id^='flt-semantic-node-']:has(input[type='password']) input[type='text'][autocomplete='email']"
             ],
             "password": [
               "form[id^='flt-semantic-node-'] input[type='password']"
@@ -741,7 +744,7 @@
           },
           "actions": {
             "submit": [
-              "form[id^='flt-semantic-node-']:has(input[autocomplete='email']) flt-semantics[role='button'][flt-semantics-identifier='loginContinue_Button_Default_Title']"
+              "form[id^='flt-semantic-node-']:has(input[type='password']) flt-semantics[role='button'][flt-semantics-identifier='loginContinue_Button_Default_Title']"
             ]
           }
         }
